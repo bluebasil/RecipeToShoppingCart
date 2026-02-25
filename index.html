@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recipe to Shopping Cart</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ── Header ──────────────────────────────────────────── -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🛒</span>
+        <span class="logo-text">Recipe Shopping Cart</span>
+      </div>
+      <nav class="tab-nav" role="tablist">
+        <button class="tab-btn active" data-tab="recipes"  role="tab" aria-selected="true">Recipes</button>
+        <button class="tab-btn"        data-tab="cart"     role="tab" aria-selected="false">
+          Shopping Cart
+          <span id="cart-badge" class="badge hidden">0</span>
+        </button>
+        <button class="tab-btn"        data-tab="manage"   role="tab" aria-selected="false">Manage Data</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── Main content ─────────────────────────────────────── -->
+  <main>
+
+    <!-- ===== TAB: Recipes ===================================== -->
+    <section id="tab-recipes" class="tab-panel active">
+      <div class="recipes-layout">
+
+        <!-- Left: recipe browser -->
+        <div class="recipe-browser">
+          <div class="browser-toolbar">
+            <input id="recipe-search" type="search" placeholder="Search recipes…" autocomplete="off" />
+          </div>
+          <div id="recipe-grid" class="recipe-grid"></div>
+        </div>
+
+        <!-- Right: selection panel -->
+        <aside class="selection-panel">
+          <h2 class="panel-title">Selected Recipes</h2>
+          <div id="selected-list" class="selected-list">
+            <p class="empty-msg">Click a recipe card to add it here.</p>
+          </div>
+          <button id="btn-generate" class="btn-primary btn-block" disabled>
+            Generate Shopping Cart →
+          </button>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ===== TAB: Shopping Cart =============================== -->
+    <section id="tab-cart" class="tab-panel">
+      <div class="cart-layout">
+
+        <div class="cart-header-row">
+          <div>
+            <h2 id="cart-title" class="cart-title">Shopping Cart</h2>
+            <p id="cart-subtitle" class="cart-subtitle"></p>
+          </div>
+          <div class="cart-actions">
+            <button id="btn-check-all"   class="btn-secondary">Check All</button>
+            <button id="btn-uncheck-all" class="btn-secondary">Uncheck All</button>
+            <button id="btn-print"       class="btn-secondary">Print</button>
+            <button id="btn-clear-cart"  class="btn-danger">Clear Cart</button>
+          </div>
+        </div>
+
+        <div id="cart-empty" class="cart-empty">
+          <p>No shopping cart yet.<br/>Go to <strong>Recipes</strong>, select some meals, and click <em>Generate Shopping Cart</em>.</p>
+        </div>
+
+        <div id="cart-content" class="cart-content hidden">
+          <div class="cart-section">
+            <h3 class="section-title need-title">To Buy <span id="need-count" class="section-count"></span></h3>
+            <ul id="cart-need" class="cart-list"></ul>
+          </div>
+          <div class="cart-section">
+            <h3 class="section-title have-title">Already Have <span id="have-count" class="section-count"></span></h3>
+            <ul id="cart-have" class="cart-list"></ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== TAB: Manage Data ================================= -->
+    <section id="tab-manage" class="tab-panel">
+      <div class="manage-layout">
+
+        <nav class="sub-tab-nav" role="tablist">
+          <button class="sub-tab-btn active" data-subtab="ingredients">Ingredients</button>
+          <button class="sub-tab-btn"        data-subtab="recipes">Recipes</button>
+          <button class="sub-tab-btn"        data-subtab="recipe-ingredients">Recipe Ingredients</button>
+          <button class="sub-tab-btn"        data-subtab="conversions">Conversions</button>
+        </nav>
+
+        <!-- Sub-tab: Ingredients -->
+        <div id="subtab-ingredients" class="sub-tab-panel active">
+          <div class="manage-toolbar">
+            <input id="ing-search" type="search" placeholder="Search ingredients…" />
+            <button class="btn-primary" id="btn-add-ingredient">+ Add Ingredient</button>
+          </div>
+          <div class="table-wrapper">
+            <table id="table-ingredients" class="data-table">
+              <thead><tr><th>ID</th><th>Ingredient Name</th><th>Preferred Unit</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sub-tab: Recipes -->
+        <div id="subtab-recipes" class="sub-tab-panel">
+          <div class="manage-toolbar">
+            <button class="btn-primary" id="btn-add-recipe">+ Add Recipe</button>
+          </div>
+          <div class="table-wrapper">
+            <table id="table-recipes" class="data-table">
+              <thead><tr><th>ID</th><th>Recipe Name</th><th>Base Servings</th><th>Link</th><th>Notes</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sub-tab: Recipe Ingredients -->
+        <div id="subtab-recipe-ingredients" class="sub-tab-panel">
+          <div class="manage-toolbar">
+            <label>Recipe:
+              <select id="factlist-recipe-filter">
+                <option value="">— All Recipes —</option>
+              </select>
+            </label>
+            <button class="btn-primary" id="btn-add-factlist">+ Add Ingredient to Recipe</button>
+          </div>
+          <div class="table-wrapper">
+            <table id="table-factlist" class="data-table">
+              <thead><tr><th>ID</th><th>Recipe</th><th>Ingredient</th><th>Amount</th><th>Unit</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sub-tab: Conversions -->
+        <div id="subtab-conversions" class="sub-tab-panel">
+          <div class="manage-toolbar">
+            <button class="btn-primary" id="btn-add-conversion">+ Add Conversion</button>
+          </div>
+          <div class="table-wrapper">
+            <table id="table-conversions" class="data-table">
+              <thead><tr><th>From Unit</th><th>To Unit</th><th>Rate (1 From = ? To)</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Modal ────────────────────────────────────────────── -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title">Add Item</h3>
+        <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="modal-cancel">Cancel</button>
+        <button class="btn-primary"   id="modal-save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Toast ────────────────────────────────────────────── -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
